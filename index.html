@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brother - Literature Circle</title>
+<style>
+  body { margin:0; font-family: Georgia, serif; background:#f6f3ec; color:#222; line-height:1.6; }
+  header { background:#1f3a34; color:#fff; padding:32px 20px; text-align:center; }
+  header h1 { margin:0; font-size:2.4rem; }
+  nav { background:#fff; border-bottom:1px solid #ccc; text-align:center; padding:10px; position:sticky; top:0; }
+  nav a { display:inline-block; margin:2px 8px; color:#1f3a34; }
+  main { max-width:760px; margin:auto; padding:0 20px 40px; }
+  section { background:#fff; border:1px solid #ddd; border-radius:6px; padding:4px 22px 18px; margin-top:24px; scroll-margin-top:90px; }
+  h2 { color:#8a3b1f; }
+  h3 { margin-bottom:4px; font-size:1rem; }
+  .text { white-space:pre-wrap; margin-top:0; }
+  .empty { color:#999; font-style:italic; }
+  img { max-width:100%; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  td, th { border:1px solid #bbb; padding:6px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Brother</h1>
+  <div>by David Chariandy &middot; Literature Circle Booklet</div>
+  <div id="who"></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script src="content.js"></script>
+<script>
+const main = document.getElementById('main');
+const nav = document.getElementById('nav');
+
+function make(tag, text, parent) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (parent) parent.appendChild(el);
+  return el;
+}
+function block(parent, heading, text) {
+  make('h3', heading, parent);
+  const p = make('p', text.trim() || 'Not written yet', parent);
+  p.className = text.trim() ? 'text' : 'text empty';
+}
+function section(id, title) {
+  const s = make('section', '', main);
+  s.id = id;
+  make('h2', title, s);
+  make('a', title, nav).href = '#' + id;
+  return s;
+}
+
+document.getElementById('who').textContent =
+  [work.names, work.date].filter(Boolean).join(' - ');
+
+let s = section('director', 'Discussion Director');
+block(s, 'Open-ended questions', work.director.before);
+block(s, 'What I learned from my group', work.director.after);
+
+s = section('profound', 'Professor Profound');
+block(s, 'A profound scene and why I chose it', work.profound.before);
+block(s, 'How my group reacted', work.profound.after);
+
+s = section('bridge', 'Bridge Builder');
+block(s, 'My connections', work.bridge.before);
+block(s, 'Connections my group made', work.bridge.after);
+
+s = section('wizard', 'Word Wizard');
+block(s, 'Favourite words', work.wizard.words);
+block(s, 'My poem', work.wizard.poem);
+block(s, 'How reading it aloud felt', work.wizard.after);
+
+s = section('illustrator', 'Illustrator');
+const img = make('img', '', s);
+img.alt = 'Drawing for Brother';
+img.onerror = () => { img.replaceWith(Object.assign(document.createElement('p'),
+  { textContent: 'Drawing not added yet', className: 'empty' })); };
+img.src = 'drawing.jpg';
+block(s, 'About the drawing', work.illustrator.caption);
+
+s = section('judge', 'Judge Judy');
+block(s, 'Group we evaluated', work.judge.groupJudged);
+const criteria = [
+  'Everyone participates and shares in the discussion process.',
+  'Communication between group members is interactive.',
+  'The group is supportive of its individual members. It promotes friendliness, inclusion, and mutual respect.',
+  'The discussion stays focused and on topic.',
+  'The group is energetic, enthusiastic, and positive.',
+  'Members take ownership of their roles and come prepared.'
+];
+const table = make('table', '', s);
+const head = make('tr', '', table);
+['Criteria', 'Yes / No / Sometimes', 'Explanation / Evidence'].forEach(t => make('th', t, head));
+criteria.forEach((c, i) => {
+  const tr = make('tr', '', table);
+  [c, work.judge.rows[i].answer, work.judge.rows[i].evidence].forEach(t => make('td', t, tr));
+});
+block(s, 'What was the best thing about the way the group worked?', work.judge.best);
+block(s, 'What was one problem?', work.judge.problem);
+block(s, 'How did you solve it?', work.judge.solved);
+block(s, 'What else might you have done?', work.judge.otherwise);
+block(s, 'How could this exercise work better in the future?', work.judge.future);
+</script>
+</body>
+</html>
