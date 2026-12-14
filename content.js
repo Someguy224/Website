@@ -21,7 +21,7 @@ const work = {
  `, after: `My group (Partner) Reacted by talking about the concept of grief and how the death happend so suddenly. but also my partner said that his death was ve
 ry wierdly setup and was not elbrated enough what happend after francis died we both felt fustrated about how the police consquences were never ellbrat
 ed upon ` },
-  bridge:   { before: ``, after: `` },
+  bridge:   { before: `ASDASDASD`, after: `` },
   wizard:   { words: ``, poem: ``, after: `` },
 
   // Upload your drawing (with the reactions written ON it) and name it drawing.jpg
