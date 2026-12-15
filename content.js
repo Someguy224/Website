@@ -91,8 +91,8 @@ Our family shall always remain
   // Upload your drawing (with the reactions written ON it) and name it drawing.jpg
   illustrator: { caption: `Our illustration represents the theme of discrimination shown throughout the book. 
   The trophy shows skin color and the smaller trophy is hard work. This connects to the novel because Michael's 
-  mom has to work twice as hard compared to someone who is of a different race. 
-  Michael also has to work very hard at his job constantly worrying about what his boss might think of him.` },
+  mom has to work twice as hard compared to someone who is of a different race. Michael also has to work very hard 
+  at his job constantly worrying about what his boss might think of him.` },
 
   // Judge Judy: answer is "Yes", "No" or "Sometimes"
   judge: {
