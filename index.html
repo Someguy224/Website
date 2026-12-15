@@ -43,7 +43,7 @@ function make(tag, text, parent) {
 }
 function block(parent, heading, text) {
   make('h3', heading, parent);
-  const p = make('p', text.trim() || 'FICKASKDAJSDJASDASJDJASD', parent);
+  const p = make('p', text.trim() || 'Text Not Written Yet', parent);
   p.className = text.trim() ? 'text' : 'text empty';
 }
 function section(id, title) {
