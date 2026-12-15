@@ -96,7 +96,7 @@ Our family shall always remain
 
   // Judge Judy: answer is "Yes", "No" or "Sometimes"
   judge: {
-    groupJudged: ``,
+    groupJudged: `Our own group`,
     rows: [
       { answer: `Yes`, evidence: `We both discussed concepts of the book` },
       { answer: `Yes`, evidence: `We both interacted with each other and learned from one another.` },
